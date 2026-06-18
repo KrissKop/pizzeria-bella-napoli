@@ -1,0 +1,81 @@
+.admin-login-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: var(--gray);
+}
+
+.admin-login-form {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 360px;
+}
+
+.form-error {
+    color: var(--red);
+    margin-bottom: 1rem;
+    min-height: 1.2em;
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: 220px;
+    background-color: var(--black);
+    color: var(--white);
+    padding: 1.5rem 1rem;
+}
+
+.admin-sidebar a {
+    display: block;
+    padding: 0.6rem 0.8rem;
+    border-radius: 4px;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+}
+
+.admin-sidebar a.active,
+.admin-sidebar a:hover {
+    background-color: var(--red);
+}
+
+.admin-content {
+    flex: 1;
+    padding: 2rem;
+    background-color: var(--gray);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--dark-gray);
+    text-align: left;
+}
+
+.status-badge {
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: var(--white);
+    background-color: var(--text-gray);
+}
+
+.status-badge.en_attente { background-color: var(--text-gray); }
+.status-badge.en_preparation { background-color: #DD6B20; }
+.status-badge.livree { background-color: var(--green); }
+.status-badge.annulee { background-color: var(--red); }
