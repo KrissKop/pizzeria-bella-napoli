@@ -43,4 +43,36 @@ router.post('/', async (req, res, next) => {
   }
 });
 
+const VALID_STATUSES = ['en_attente', 'en_preparation', 'livree', 'annulee'];
+
+router.get('/', requireAuth, requireRole('owner', 'employee'), async (req, res, next) => {
+  try {
+    const orders = await prisma.order.findMany({
+      include: { items: true },
+      orderBy: { createdAt: 'desc' },
+    });
+    res.json(orders);
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.patch('/:id/status', requireAuth, requireRole('owner', 'employee'), async (req, res, next) => {
+  try {
+    requireFields(req.body, ['status']);
+    if (!VALID_STATUSES.includes(req.body.status)) {
+      const err = new Error('Statut invalide');
+      err.status = 400;
+      throw err;
+    }
+    const order = await prisma.order.update({
+      where: { id: Number(req.params.id) },
+      data: { status: req.body.status },
+    });
+    res.json(order);
+  } catch (err) {
+    next(err);
+  }
+});
+
 module.exports = router;
