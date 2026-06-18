@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employés - Dashboard Pizzeria Bella Napoli</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <nav class="admin-sidebar">
+            <p id="admin-user-name"></p>
+            <a href="dashboard.html">Commandes</a>
+            <a href="menu-admin.html" data-owner-only>Menu</a>
+            <a href="messages.html" data-owner-only>Messages</a>
+            <a href="employees.html" class="active" data-owner-only>Employés</a>
+            <a href="#" onclick="logout()">Déconnexion</a>
+        </nav>
+        <main class="admin-content">
+            <h1>Comptes employés</h1>
+
+            <form id="employee-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="employee-name">Nom</label>
+                        <input type="text" id="employee-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="employee-email">Email</label>
+                        <input type="email" id="employee-email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="employee-password">Mot de passe initial</label>
+                    <input type="password" id="employee-password" minlength="8" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Créer le compte</button>
+            </form>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Créé le</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="employees-list"></tbody>
+            </table>
+        </main>
+    </div>
+    <script src="admin.js"></script>
+    <script src="employees.js"></script>
+</body>
+</html>
