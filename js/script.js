@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ===== CONTACT FORM =====
-document.getElementById('contact-form')?.addEventListener('submit', function(e) {
+document.getElementById('contact-form')?.addEventListener('submit', async function(e) {
     e.preventDefault();
     const name = document.getElementById('contact-name').value;
     const email = document.getElementById('contact-email').value;
@@ -233,6 +233,22 @@ document.getElementById('contact-form')?.addEventListener('submit', function(e) 
         return;
     }
 
-    alert('Message envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.');
-    this.reset();
+    try {
+        const res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, message }),
+        });
+
+        if (!res.ok) {
+            const body = await res.json().catch(() => ({}));
+            alert(body.error || "Erreur lors de l'envoi du message.");
+            return;
+        }
+
+        alert('Message envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.');
+        this.reset();
+    } catch (err) {
+        alert('Erreur réseau, veuillez réessayer.');
+    }
 });
