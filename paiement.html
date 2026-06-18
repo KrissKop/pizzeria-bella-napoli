@@ -64,18 +64,9 @@
 
                 <div id="card-form" class="card-form">
                     <div class="form-group">
-                        <label for="card-number">Numéro de carte</label>
-                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="card-expiry">Date d'expiration</label>
-                            <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5">
-                        </div>
-                        <div class="form-group">
-                            <label for="card-cvv">CVV</label>
-                            <input type="text" id="card-cvv" placeholder="123" maxlength="4">
-                        </div>
+                        <label>Informations de carte</label>
+                        <div id="stripe-card-element"></div>
+                        <div id="stripe-card-errors" class="form-error"></div>
                     </div>
                 </div>
 
@@ -124,6 +115,8 @@
         </div>
     </footer>
 
+    <script src="https://js.stripe.com/v3/"></script>
     <script src="js/script.js"></script>
+    <script src="js/paiement.js"></script>
 </body>
 </html>

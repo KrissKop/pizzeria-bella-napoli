@@ -146,40 +146,6 @@ function renderMenuItem(item) {
   `;
 }
 
-// ===== ORDER PLACEMENT =====
-function placeOrder() {
-    if (cart.length === 0) {
-        alert('Votre panier est vide ! Ajoutez des articles avant de commander.');
-        window.location.href = 'commande.html';
-        return;
-    }
-
-    const name = document.getElementById('delivery-name').value;
-    const address = document.getElementById('delivery-address').value;
-    const phone = document.getElementById('delivery-phone').value;
-    const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
-
-    if (!name || !address || !phone) {
-        alert('Veuillez remplir tous les champs obligatoires !');
-        return;
-    }
-
-    // Store order details for confirmation page (before clearing the cart)
-    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) + 2;
-    localStorage.setItem('order-total', total);
-    localStorage.setItem('order-name', name);
-    localStorage.setItem('order-address', address);
-    localStorage.setItem('order-phone', phone);
-    localStorage.setItem('order-payment', paymentMethod);
-
-    // Simulate order placement
-    localStorage.removeItem('cart');
-    cart = [];
-
-    // Redirect to confirmation
-    window.location.href = 'confirmation.html';
-}
-
 // ===== CONFIRMATION PAGE =====
 document.addEventListener('DOMContentLoaded', () => {
     // Load order details if on confirmation page
