@@ -101,6 +101,51 @@ function filterMenu(category) {
     });
 }
 
+// ===== MENU LOADING (depuis le backend) =====
+async function loadMenu() {
+  const container = document.getElementById('menu-items');
+  if (!container) return;
+
+  try {
+    const res = await fetch('/api/menu');
+    const items = await res.json();
+    container.innerHTML = items.map(renderMenuItem).join('');
+  } catch (err) {
+    container.innerHTML = '<p>Impossible de charger le menu pour le moment. Réessayez plus tard.</p>';
+  }
+}
+
+function renderMenuItem(item) {
+  if (item.priceLarge) {
+    return `
+      <div class="pizza-card" data-category="${item.category}">
+        <img src="${item.image}" alt="${item.name}">
+        <div class="pizza-card-content">
+          <h3>${item.name}</h3>
+          <p>${item.description}</p>
+          <select class="size-select" id="size-${item.id}-menu">
+            <option value="${item.price}" data-size="Petite">Petite - ${item.price}€</option>
+            <option value="${item.priceLarge}" data-size="Grande">Grande - ${item.priceLarge}€</option>
+          </select>
+          <button onclick="orderPizza('size-${item.id}-menu', '${item.name}', '${item.image}')" class="add-to-cart">Ajouter au panier</button>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="pizza-card" data-category="${item.category}">
+      <img src="${item.image}" alt="${item.name}">
+      <div class="pizza-card-content">
+        <h3>${item.name}</h3>
+        <p>${item.description}</p>
+        <p class="price">${item.price}€</p>
+        <button onclick="addToCart('${item.name}', ${item.price}, '${item.image}')" class="add-to-cart">Ajouter au panier</button>
+      </div>
+    </div>
+  `;
+}
+
 // ===== ORDER PLACEMENT =====
 function placeOrder() {
     if (cart.length === 0) {
@@ -152,6 +197,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const total = localStorage.getItem('order-total') || '0';
         document.getElementById('order-total').textContent = `${total}€`;
+    }
+
+    // Load menu items from the backend
+    if (window.location.pathname.includes('menu.html')) {
+        loadMenu();
     }
 
     // Initialize cart on commande and paiement pages
