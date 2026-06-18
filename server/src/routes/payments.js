@@ -18,4 +18,8 @@ router.post('/create-intent', async (req, res, next) => {
   }
 });
 
+router.get('/config', (req, res) => {
+  res.json({ publishableKey: process.env.STRIPE_PUBLISHABLE_KEY });
+});
+
 module.exports = router;

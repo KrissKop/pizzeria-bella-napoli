@@ -72,3 +72,13 @@ describe('POST /api/payments/webhook', () => {
     expect(updated.paid).toBe(true);
   });
 });
+
+describe('GET /api/payments/config', () => {
+  it('renvoie la clé publique Stripe', async () => {
+    process.env.STRIPE_PUBLISHABLE_KEY = 'pk_test_abc';
+    const app = createApp();
+    const res = await request(app).get('/api/payments/config');
+    expect(res.status).toBe(200);
+    expect(res.body.publishableKey).toBe('pk_test_abc');
+  });
+});
