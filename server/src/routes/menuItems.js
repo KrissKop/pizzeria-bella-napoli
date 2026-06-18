@@ -8,6 +8,15 @@ const router = express.Router();
 
 router.use(requireAuth, requireRole('owner'));
 
+router.get('/', async (req, res, next) => {
+  try {
+    const items = await prisma.menuItem.findMany({ orderBy: { id: 'asc' } });
+    res.json(items);
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.post('/', async (req, res, next) => {
   try {
     requireFields(req.body, ['name', 'description', 'category', 'price', 'image']);
