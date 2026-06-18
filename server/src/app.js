@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const cookieParser = require('cookie-parser');
 
@@ -11,6 +12,17 @@ const employeesRoutes = require('./routes/employees');
 const paymentsRoutes = require('./routes/payments');
 const { paymentsWebhook } = require('./routes/paymentsWebhook');
 const { errorHandler } = require('./middleware/errorHandler');
+
+const PROJECT_ROOT = path.join(__dirname, '..', '..');
+const PUBLIC_PAGES = [
+  'index.html',
+  'menu.html',
+  'commande.html',
+  'paiement.html',
+  'confirmation.html',
+  'contact.html',
+  'apropos.html',
+];
 
 function createApp() {
   const app = express();
@@ -35,6 +47,18 @@ function createApp() {
   app.use('/api/contact-messages', contactMessagesRoutes);
   app.use('/api/employees', employeesRoutes);
   app.use('/api/payments', paymentsRoutes);
+
+  // Dossiers d'actifs statiques exposés explicitement (jamais la racine du
+  // projet entière, pour ne pas exposer server/.env ou le code source serveur).
+  app.use('/css', express.static(path.join(PROJECT_ROOT, 'css')));
+  app.use('/js', express.static(path.join(PROJECT_ROOT, 'js')));
+  app.use('/images', express.static(path.join(PROJECT_ROOT, 'images')));
+  app.use('/admin', express.static(path.join(PROJECT_ROOT, 'admin')));
+
+  PUBLIC_PAGES.forEach((page) => {
+    app.get(`/${page}`, (req, res) => res.sendFile(path.join(PROJECT_ROOT, page)));
+  });
+  app.get('/', (req, res) => res.sendFile(path.join(PROJECT_ROOT, 'index.html')));
 
   app.use(errorHandler);
 
