@@ -3,6 +3,7 @@ const cookieParser = require('cookie-parser');
 const authRoutes = require('./routes/auth');
 const menuRoutes = require('./routes/menu');
 const menuItemsRoutes = require('./routes/menuItems');
+const ordersRoutes = require('./routes/orders');
 const { errorHandler } = require('./middleware/errorHandler');
 
 function createApp() {
@@ -18,6 +19,7 @@ function createApp() {
   app.use('/api/auth', authRoutes);
   app.use('/api/menu', menuRoutes);
   app.use('/api/menu-items', menuItemsRoutes);
+  app.use('/api/orders', ordersRoutes);
 
   app.use(errorHandler);
 
