@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - Dashboard Pizzeria Bella Napoli</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <nav class="admin-sidebar">
+            <p id="admin-user-name"></p>
+            <a href="dashboard.html">Commandes</a>
+            <a href="menu-admin.html" data-owner-only>Menu</a>
+            <a href="messages.html" class="active" data-owner-only>Messages</a>
+            <a href="employees.html" data-owner-only>Employés</a>
+            <a href="#" onclick="logout()">Déconnexion</a>
+        </nav>
+        <main class="admin-content">
+            <h1>Messages de contact</h1>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Message</th>
+                        <th>Lu</th>
+                    </tr>
+                </thead>
+                <tbody id="messages-list"></tbody>
+            </table>
+        </main>
+    </div>
+    <script src="admin.js"></script>
+    <script src="messages.js"></script>
+</body>
+</html>

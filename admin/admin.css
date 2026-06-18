@@ -79,3 +79,7 @@
 .status-badge.en_preparation { background-color: #DD6B20; }
 .status-badge.livree { background-color: var(--green); }
 .status-badge.annulee { background-color: var(--red); }
+
+.unread {
+    font-weight: 700;
+}
