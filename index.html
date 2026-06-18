@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzeria Bella Napoli | Accueil</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">Pizzeria Bella Napoli</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Accueil</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="commande.html">Commander</a></li>
+                    <li><a href="apropos.html">À propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="commande.html" class="btn btn-primary">Commander maintenant</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>La vraie Italie à [Ville]</h1>
+            <p>Livraison en 30 min ou moins !</p>
+            <a href="menu.html" class="btn btn-primary">Voir le menu</a>
+        </div>
+    </section>
+
+    <!-- Specialties Section -->
+    <section class="specialties container">
+        <h2>Nos Spécialités</h2>
+        <div class="pizza-grid">
+            <div class="pizza-card">
+                <img src="images/pizzas/margherita.jpg" alt="Pizza Margherita">
+                <div class="pizza-card-content">
+                    <h3>Margherita</h3>
+                    <p>Tomate, mozzarella, basilic frais</p>
+                    <select class="size-select" id="size-margherita-home">
+                        <option value="12" data-size="Petite">Petite - 12€</option>
+                        <option value="15" data-size="Grande">Grande - 15€</option>
+                    </select>
+                    <button onclick="orderPizza('size-margherita-home', 'Margherita', 'images/pizzas/margherita.jpg')" class="add-to-cart">Ajouter au panier</button>
+                </div>
+            </div>
+            <div class="pizza-card">
+                <img src="images/pizzas/diavola.jpg" alt="Pizza Diavola">
+                <div class="pizza-card-content">
+                    <h3>Diavola</h3>
+                    <p>Tomate, mozzarella, jambon, piment</p>
+                    <select class="size-select" id="size-diavola-home">
+                        <option value="14" data-size="Petite">Petite - 14€</option>
+                        <option value="17" data-size="Grande">Grande - 17€</option>
+                    </select>
+                    <button onclick="orderPizza('size-diavola-home', 'Diavola', 'images/pizzas/diavola.jpg')" class="add-to-cart">Ajouter au panier</button>
+                </div>
+            </div>
+            <div class="pizza-card">
+                <img src="images/pizzas/quattro-formaggi.jpg" alt="Pizza Quattro Formaggi">
+                <div class="pizza-card-content">
+                    <h3>Quattro Formaggi</h3>
+                    <p>Mozzarella, gorgonzola, parmesan, ricotta</p>
+                    <select class="size-select" id="size-quattro-formaggi-home">
+                        <option value="15" data-size="Petite">Petite - 15€</option>
+                        <option value="18" data-size="Grande">Grande - 18€</option>
+                    </select>
+                    <button onclick="orderPizza('size-quattro-formaggi-home', 'Quattro Formaggi', 'images/pizzas/quattro-formaggi.jpg')" class="add-to-cart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="why-us container">
+        <h2>Pourquoi nous choisir ?</h2>
+        <div class="why-us-grid">
+            <div class="why-us-card">
+                <h3>✅ Pâte faite maison</h3>
+                <p>Notre pâte est préparée chaque jour avec des ingrédients de qualité.</p>
+            </div>
+            <div class="why-us-card">
+                <h3>✅ Ingrédients italiens</h3>
+                <p>Nous importons nos ingrédients directement d'Italie pour un goût authentique.</p>
+            </div>
+            <div class="why-us-card">
+                <h3>✅ Livraison rapide</h3>
+                <p>Votre pizza chez vous en moins de 30 minutes, chaude et délicieuse.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Pizzeria Bella Napoli</h3>
+                    <p>La vraie Italie à votre porte.</p>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">📷</a>
+                        <a href="#">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="commande.html">Commander</a></li>
+                        <li><a href="apropos.html">À propos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li>📍 10 Rue de Paris, 75001 [Ville]</li>
+                        <li>📞 01 23 45 67 89</li>
+                        <li>✉️ contact@bellanapoli.fr</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Pizzeria Bella Napoli. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

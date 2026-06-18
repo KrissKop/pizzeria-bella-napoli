@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Pizzeria Bella Napoli</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">Pizzeria Bella Napoli</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html" class="active">Menu</a></li>
+                    <li><a href="commande.html">Commander</a></li>
+                    <li><a href="apropos.html">À propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="commande.html" class="btn btn-primary">Commander maintenant</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="container">
+            <h1>Notre Menu</h1>
+
+            <div class="menu-filters">
+                <button class="active" onclick="filterMenu('all')">Toutes</button>
+                <button onclick="filterMenu('pizza')">Pizzas</button>
+                <button onclick="filterMenu('pasta')">Pâtes</button>
+                <button onclick="filterMenu('dessert')">Desserts</button>
+                <button onclick="filterMenu('drink')">Boissons</button>
+            </div>
+
+            <div class="pizza-grid" id="menu-items">
+                <!-- Pizzas -->
+                <div class="pizza-card" data-category="pizza">
+                    <img src="images/pizzas/margherita.jpg" alt="Pizza Margherita">
+                    <div class="pizza-card-content">
+                        <h3>Margherita</h3>
+                        <p>Tomate, mozzarella, basilic frais</p>
+                        <select class="size-select" id="size-margherita-menu">
+                            <option value="12" data-size="Petite">Petite - 12€</option>
+                            <option value="15" data-size="Grande">Grande - 15€</option>
+                        </select>
+                        <button onclick="orderPizza('size-margherita-menu', 'Margherita', 'images/pizzas/margherita.jpg')" class="add-to-cart">Ajouter au panier</button>
+                    </div>
+                </div>
+                <div class="pizza-card" data-category="pizza">
+                    <img src="images/pizzas/diavola.jpg" alt="Pizza Diavola">
+                    <div class="pizza-card-content">
+                        <h3>Diavola</h3>
+                        <p>Tomate, mozzarella, jambon, piment</p>
+                        <select class="size-select" id="size-diavola-menu">
+                            <option value="14" data-size="Petite">Petite - 14€</option>
+                            <option value="17" data-size="Grande">Grande - 17€</option>
+                        </select>
+                        <button onclick="orderPizza('size-diavola-menu', 'Diavola', 'images/pizzas/diavola.jpg')" class="add-to-cart">Ajouter au panier</button>
+                    </div>
+                </div>
+                <div class="pizza-card" data-category="pizza">
+                    <img src="images/pizzas/quattro-formaggi.jpg" alt="Pizza Quattro Formaggi">
+                    <div class="pizza-card-content">
+                        <h3>Quattro Formaggi</h3>
+                        <p>Mozzarella, gorgonzola, parmesan, ricotta</p>
+                        <select class="size-select" id="size-quattro-formaggi-menu">
+                            <option value="15" data-size="Petite">Petite - 15€</option>
+                            <option value="18" data-size="Grande">Grande - 18€</option>
+                        </select>
+                        <button onclick="orderPizza('size-quattro-formaggi-menu', 'Quattro Formaggi', 'images/pizzas/quattro-formaggi.jpg')" class="add-to-cart">Ajouter au panier</button>
+                    </div>
+                </div>
+                <div class="pizza-card" data-category="pizza">
+                    <img src="images/pizzas/prosciutto-funghi.jpg" alt="Pizza Prosciutto e Funghi">
+                    <div class="pizza-card-content">
+                        <h3>Prosciutto e Funghi</h3>
+                        <p>Tomate, mozzarella, jambon cru, champignons</p>
+                        <select class="size-select" id="size-prosciutto-funghi-menu">
+                            <option value="16" data-size="Petite">Petite - 16€</option>
+                            <option value="19" data-size="Grande">Grande - 19€</option>
+                        </select>
+                        <button onclick="orderPizza('size-prosciutto-funghi-menu', 'Prosciutto e Funghi', 'images/pizzas/prosciutto-funghi.jpg')" class="add-to-cart">Ajouter au panier</button>
+                    </div>
+                </div>
+                <div class="pizza-card" data-category="pizza">
+                    <img src="images/pizzas/vegetariana.jpg" alt="Pizza Végétarienne">
+                    <div class="pizza-card-content">
+                        <h3>Végétarienne</h3>
+                        <p>Tomate, mozzarella, poivrons, olives, aubergines</p>
+                        <select class="size-select" id="size-vegetariana-menu">
+                            <option value="14" data-size="Petite">Petite - 14€</option>
+                            <option value="17" data-size="Grande">Grande - 17€</option>
+                        </select>
+                        <button onclick="orderPizza('size-vegetariana-menu', 'Végétarienne', 'images/pizzas/vegetariana.jpg')" class="add-to-cart">Ajouter au panier</button>
+                    </div>
+                </div>
+                <div class="pizza-card" data-category="pizza">
+                    <img src="images/pizzas/calzone.jpg" alt="Calzone">
+                    <div class="pizza-card-content">
+                        <h3>Calzone</h3>
+                        <p>Tomate, mozzarella, jambon, champignons (pliée)</p>
+                        <p class="price">13€</p>
+                        <button onclick="addToCart('Calzone', 13, 'images/pizzas/calzone.jpg')" class="add-to-cart">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <!-- Pâtes -->
+                <div class="pizza-card" data-category="pasta">
+                    <img src="images/autres/spaghetti-carbonara.jpg" alt="Spaghetti Carbonara">
+                    <div class="pizza-card-content">
+                        <h3>Spaghetti Carbonara</h3>
+                        <p>Pâtes, œuf, lardons, parmesan, poivre</p>
+                        <p class="price">14€</p>
+                        <button onclick="addToCart('Spaghetti Carbonara', 14, 'images/autres/spaghetti-carbonara.jpg')" class="add-to-cart">Ajouter au panier</button>
+                    </div>
+                </div>
+                <div class="pizza-card" data-category="pasta">
+                    <img src="images/autres/lasagna.jpg" alt="Lasagnes">
+                    <div class="pizza-card-content">
+                        <h3>Lasagnes</h3>
+                        <p>Pâtes, viande hachée, béchamel, fromage</p>
+                        <p class="price">16€</p>
+                        <button onclick="addToCart('Lasagnes', 16, 'images/autres/lasagna.jpg')" class="add-to-cart">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <!-- Desserts -->
+                <div class="pizza-card" data-category="dessert">
+                    <img src="images/autres/tiramisu.jpg" alt="Tiramisu">
+                    <div class="pizza-card-content">
+                        <h3>Tiramisu</h3>
+                        <p>Biscuits, café, mascarpone, cacao</p>
+                        <p class="price">6€</p>
+                        <button onclick="addToCart('Tiramisu', 6, 'images/autres/tiramisu.jpg')" class="add-to-cart">Ajouter au panier</button>
+                    </div>
+                </div>
+                <div class="pizza-card" data-category="dessert">
+                    <img src="images/autres/panna-cotta.jpg" alt="Panna Cotta">
+                    <div class="pizza-card-content">
+                        <h3>Panna Cotta</h3>
+                        <p>Crème, vanille, coulis de fruits rouges</p>
+                        <p class="price">7€</p>
+                        <button onclick="addToCart('Panna Cotta', 7, 'images/autres/panna-cotta.jpg')" class="add-to-cart">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <!-- Boissons -->
+                <div class="pizza-card" data-category="drink">
+                    <img src="images/autres/soda.jpg" alt="Soda">
+                    <div class="pizza-card-content">
+                        <h3>Soda (33cl)</h3>
+                        <p>Coca, Fanta, Sprite</p>
+                        <p class="price">3€</p>
+                        <button onclick="addToCart('Soda', 3, 'images/autres/soda.jpg')" class="add-to-cart">Ajouter au panier</button>
+                    </div>
+                </div>
+                <div class="pizza-card" data-category="drink">
+                    <img src="images/autres/eau.jpg" alt="Eau">
+                    <div class="pizza-card-content">
+                        <h3>Eau (1L)</h3>
+                        <p>Plate ou gazeuse</p>
+                        <p class="price">2€</p>
+                        <button onclick="addToCart('Eau', 2, 'images/autres/eau.jpg')" class="add-to-cart">Ajouter au panier</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Pizzeria Bella Napoli</h3>
+                    <p>La vraie Italie à votre porte.</p>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">📷</a>
+                        <a href="#">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="commande.html">Commander</a></li>
+                        <li><a href="apropos.html">À propos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li>📍 10 Rue de Paris, 75001 [Ville]</li>
+                        <li>📞 01 23 45 67 89</li>
+                        <li>✉️ contact@bellanapoli.fr</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Pizzeria Bella Napoli. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
