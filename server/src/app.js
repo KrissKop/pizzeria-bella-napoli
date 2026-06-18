@@ -6,6 +6,7 @@ const menuItemsRoutes = require('./routes/menuItems');
 const ordersRoutes = require('./routes/orders');
 const contactRoutes = require('./routes/contact');
 const contactMessagesRoutes = require('./routes/contactMessages');
+const employeesRoutes = require('./routes/employees');
 const { errorHandler } = require('./middleware/errorHandler');
 
 function createApp() {
@@ -24,6 +25,7 @@ function createApp() {
   app.use('/api/orders', ordersRoutes);
   app.use('/api/contact', contactRoutes);
   app.use('/api/contact-messages', contactMessagesRoutes);
+  app.use('/api/employees', employeesRoutes);
 
   app.use(errorHandler);
 
