@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  owner
+  employee
+}
+
+enum OrderStatus {
+  en_attente
+  en_preparation
+  livree
+  annulee
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role
+  createdAt    DateTime @default(now())
+}
+
+model MenuItem {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String
+  category    String
+  price       Float
+  priceLarge  Float?
+  image       String
+  available   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Order {
+  id              Int         @id @default(autoincrement())
+  customerName    String
+  address         String
+  phone           String
+  paymentMethod   String
+  status          OrderStatus @default(en_attente)
+  paid            Boolean     @default(false)
+  stripePaymentId String?
+  total           Float
+  createdAt       DateTime    @default(now())
+  items           OrderItem[]
+}
+
+model OrderItem {
+  id        Int   @id @default(autoincrement())
+  order     Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId   Int
+  name      String
+  quantity  Int
+  unitPrice Float
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
