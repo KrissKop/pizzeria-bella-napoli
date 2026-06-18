@@ -150,19 +150,19 @@ function renderMenuItem(item) {
 document.addEventListener('DOMContentLoaded', () => {
     // Load order details if on confirmation page
     if (window.location.pathname.includes('confirmation.html')) {
-        const orderId = Math.floor(Math.random() * 1000000).toString().padStart(6, '0');
+        const orderId = localStorage.getItem('last-order-id') || 'inconnue';
+        const total = localStorage.getItem('last-order-total') || '0';
+        const address = localStorage.getItem('last-order-address') || 'Non spécifiée';
+        const phone = localStorage.getItem('last-order-phone') || 'Non spécifié';
+
         document.getElementById('order-id').textContent = orderId;
-
-        const name = localStorage.getItem('order-name') || 'Non spécifié';
-        const address = localStorage.getItem('order-address') || 'Non spécifié';
-        const phone = localStorage.getItem('order-phone') || 'Non spécifié';
-        const payment = localStorage.getItem('order-payment') || 'Non spécifié';
-
         document.getElementById('order-address').textContent = `${address} (${phone})`;
-        document.getElementById('order-email').textContent = 'votre@email.com'; // In a real app, get from form
-
-        const total = localStorage.getItem('order-total') || '0';
         document.getElementById('order-total').textContent = `${total}€`;
+
+        localStorage.removeItem('last-order-id');
+        localStorage.removeItem('last-order-total');
+        localStorage.removeItem('last-order-address');
+        localStorage.removeItem('last-order-phone');
     }
 
     // Load menu items from the backend
